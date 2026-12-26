@@ -7,7 +7,7 @@ const searchDestinations = {
   images: q => "https://www.google.com/search?tbm=isch&q=" + encodeURIComponent(q),
   videos: q => "https://www.google.com/search?tbm=vid&q=" + encodeURIComponent(q),
   news: q => "https://www.google.com/search?tbm=nws&q=" + encodeURIComponent(q),
-  maps: q => "https://www.google.com/maps/search/" + encodeURIComponent(q),
+  maps: q => "https://yandex.ru/maps/?text=" + encodeURIComponent(q),
   ai: q => "https://www.google.com/search?udm=50&q=" + encodeURIComponent(q)
 };
 
