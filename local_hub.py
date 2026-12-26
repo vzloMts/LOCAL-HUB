@@ -37,6 +37,11 @@ def home():
     return FileResponse(STATIC_DIR / "index.html")
 
 
+@app.get("/search")
+def search_page():
+    return FileResponse(STATIC_DIR / "index.html")
+
+
 @app.get("/api/sources")
 def sources():
     return {"sources": list_sources()}
