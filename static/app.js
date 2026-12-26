@@ -1,6 +1,6 @@
 const $ = id => document.getElementById(id);
 let internetAvailable = false;
-let selectedType = "web";
+let selectedType = "ai";
 
 const searchDestinations = {
   web: q => "https://www.google.com/search?q=" + encodeURIComponent(q),
@@ -17,7 +17,7 @@ document.querySelectorAll(".search-type").forEach(button => {
     document.querySelectorAll(".search-type").forEach(item => {
       item.classList.toggle("active", item === button);
     });
-    $("search-message").textContent = "Выбран раздел: " + button.textContent + ".";
+    $("search-message").textContent = "Поиск с помощью искусственного интеллекта.";
     $("query").focus();
   });
 });
@@ -38,7 +38,7 @@ async function checkInternet() {
     internetAvailable = true;
     badge.className = "network-status online";
     badge.querySelector("span").textContent = "Интернет подключён";
-    $("search-message").textContent = "Выбери категорию и введи запрос.";
+    $("search-message").textContent = "Поиск с помощью искусственного интеллекта.";
   } catch {
     internetAvailable = false;
     badge.className = "network-status offline";
