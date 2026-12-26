@@ -30,7 +30,7 @@ jobs:
 
       - name: Build standalone executable
         run: |
-          pyinstaller --noconfirm --clean --onefile --name LOCAL-HUB --add-data "static;static" --collect-all uvicorn --collect-all fastapi --collect-all starlette --collect-all pydantic local_hub.py
+          pyinstaller --noconfirm --clean --onefile --name LOCAL-HUB --add-data "static;static" --collect-all uvicorn --collect-all fastapi --collect-all starlette --collect-all pydantic --collect-all pypdf --collect-all docx local_hub.py
 
       - name: Upload executable
         uses: actions/upload-artifact@v4
