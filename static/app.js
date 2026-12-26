@@ -8,7 +8,7 @@ const searchDestinations = {
   videos: q => "https://www.google.com/search?tbm=vid&q=" + encodeURIComponent(q),
   news: q => "https://www.google.com/search?tbm=nws&q=" + encodeURIComponent(q),
   maps: q => "https://yandex.ru/maps/?text=" + encodeURIComponent(q),
-  ai: q => "https://www.google.com/search?udm=50&q=" + encodeURIComponent(q)
+  ai: () => "http://192.168.1.44:8010"
 };
 
 document.querySelectorAll(".search-type").forEach(button => {
@@ -17,7 +17,7 @@ document.querySelectorAll(".search-type").forEach(button => {
     document.querySelectorAll(".search-type").forEach(item => {
       item.classList.toggle("active", item === button);
     });
-    $("search-message").textContent = "Поиск с помощью искусственного интеллекта.";
+    $("search-message").textContent = "Открытие локального ИИ MyAI.";
     $("query").focus();
   });
 });
@@ -38,30 +38,18 @@ async function checkInternet() {
     internetAvailable = true;
     badge.className = "network-status online";
     badge.querySelector("span").textContent = "Интернет подключён";
-    $("search-message").textContent = "Поиск с помощью искусственного интеллекта.";
+    $("search-message").textContent = "Открытие локального ИИ MyAI.";
   } catch {
     internetAvailable = false;
     badge.className = "network-status offline";
     badge.querySelector("span").textContent = "Нет подключения к интернету";
-    $("search-message").textContent = "Нет подключения к интернету. Проверь соединение и попробуй снова.";
+    $("search-message").textContent = "Интернет недоступен. Локальный MyAI всё равно можно открыть.";
   }
 }
 
-$("search-form").addEventListener("submit", async event => {
+$("search-form").addEventListener("submit", event => {
   event.preventDefault();
-  const query = $("query").value.trim();
-  if (!query) {
-    $("search-message").textContent = "Сначала введи поисковый запрос.";
-    return;
-  }
-  const button = $("search-form").querySelector("button");
-  button.disabled = true;
-  button.textContent = "Проверяем…";
-  await checkInternet();
-  button.disabled = false;
-  button.textContent = "Найти";
-  if (!internetAvailable) return;
-  window.location.href = searchDestinations[selectedType](query);
+  window.location.assign(searchDestinations.ai());
 });
 
 checkInternet();
