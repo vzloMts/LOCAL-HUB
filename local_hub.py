@@ -1,4 +1,5 @@
 from pathlib import Path
+import ipaddress
 import json
 import os
 import socket
@@ -81,6 +82,19 @@ def open_indexed_file(file_id: int):
     return FileResponse(path, filename=path.name)
 
 
+def has_local_network():
+    """Проверяет, есть ли у компьютера активный IPv4-адрес частной сети."""
+    try:
+        addresses = socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET)
+        for address in addresses:
+            ip = ipaddress.ip_address(address[4][0])
+            if ip.is_private and not ip.is_loopback and not ip.is_link_local:
+                return True
+    except (OSError, ValueError):
+        pass
+    return False
+
+
 @app.get("/api/health")
 def health():
     return {"ok": True, "app": "LOCAL-HUB", "version": "0.1.0"}
@@ -88,24 +102,10 @@ def health():
 
 @app.get("/api/status")
 def status():
-    lm_status = "offline"
-    model_name = None
-    try:
-        req = urllib.request.Request(f"{LM_STUDIO_URL}/v1/models")
-        with urllib.request.urlopen(req, timeout=1.5) as response:
-            data = json.loads(response.read().decode("utf-8"))
-            models = data.get("data", [])
-            lm_status = "online"
-            if models:
-                model_name = models[0].get("id")
-    except (OSError, urllib.error.URLError, TimeoutError, ValueError):
-        pass
-
     return {
         "app": "online",
         "computer": socket.gethostname(),
-        "lm_studio": lm_status,
-        "model": model_name,
+        "local_network": has_local_network(),
     }
 
 
