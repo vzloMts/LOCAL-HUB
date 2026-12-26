@@ -10,14 +10,14 @@
 <body>
   <main class="page">
     <header class="topbar">
-      <div class="brand-mark" aria-hidden="true">⌕</div>
+      <a class="brand-mark" href="/" aria-label="На главную">⌕</a>
       <div id="network-status" class="network-status checking"><i></i><span>Проверяем подключение…</span></div>
     </header>
 
-    <section class="hero">
-      <div class="eyebrow">ЛОКАЛЬНЫЙ ПОИСК</div>
+    <section id="home-view" class="hero">
+      <div class="eyebrow">ПОИСК</div>
       <h1 id="greeting">Что будем искать?</h1>
-      <p>Введи запрос — я поищу среди доступных файлов.</p>
+      <p>Введи запрос, чтобы найти нужный файл.</p>
       <form id="search-form" class="search-box">
         <span class="search-icon">⌕</span>
         <input id="query" type="search" placeholder="Поиск файлов и документов…" autocomplete="off" maxlength="200">
@@ -25,16 +25,18 @@
       </form>
     </section>
 
-    <section class="results-section">
+    <section id="results-view" class="results-page" hidden>
+      <form id="results-search-form" class="search-box compact-search">
+        <span class="search-icon">⌕</span>
+        <input id="results-query" type="search" placeholder="Поиск файлов и документов…" autocomplete="off" maxlength="200">
+        <button type="submit">Найти <span>↵</span></button>
+      </form>
       <div class="results-head">
-        <div><div class="eyebrow">ПОИСК</div><h2 id="results-title">Готов к поиску</h2></div>
+        <div><div class="eyebrow">РЕЗУЛЬТАТЫ</div><h2 id="results-title">Результаты поиска</h2></div>
         <span id="result-count" class="count"></span>
       </div>
-      <div id="results" class="results">
-        <div class="empty-state"><span class="empty-icon">⌕</span><b>Попробуй что-нибудь найти</b><p>Результаты появятся здесь.</p></div>
-      </div>
+      <div id="results" class="results"></div>
     </section>
-    <footer>Локальный поиск <span>•</span> ваши данные остаются в вашей сети</footer>
   </main>
   <script src="/static/app.js"></script>
 </body>
