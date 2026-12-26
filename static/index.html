@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131b">
+  <title>LOCAL-HUB</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">L</span><div><b>LOCAL-HUB</b><small>Домашняя система</small></div></div>
+      <div class="side-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+      <button class="nav-item active"><span>◈</span> Главная</button>
+      <button class="nav-item" disabled><span>▤</span> Файлы <em>скоро</em></button>
+      <button class="nav-item" disabled><span>⌕</span> Поиск <em>скоро</em></button>
+      <button class="nav-item" disabled><span>▦</span> Компьютеры <em>скоро</em></button>
+      <div class="sidebar-bottom"><span class="status-dot"></span><span id="app-state">Запуск системы…</span></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><div><span class="eyebrow">ЛОКАЛЬНАЯ СЕТЬ</span><h1>Главная</h1></div><div class="top-chip"><span class="status-dot"></span> Локальный режим</div></header>
+      <section class="welcome">
+        <div><span class="eyebrow">ТВОЙ ДОМАШНИЙ ЦЕНТР</span><h2>Всё под рукой.</h2><p>Управление домашней сетью и локальными сервисами — в одном месте.</p></div>
+        <div class="orb"><span></span></div>
+      </section>
+
+      <section class="section-head"><div><span class="eyebrow">СИСТЕМА</span><h2>Состояние</h2></div><button id="refresh" class="ghost-button">Обновить ↻</button></section>
+      <section class="status-grid">
+        <article class="status-card"><div class="card-top"><span>Приложение</span><span class="card-icon">◈</span></div><strong id="hub-status">Проверка…</strong><small>LOCAL-HUB</small></article>
+        <article class="status-card"><div class="card-top"><span>Компьютер</span><span class="card-icon">▣</span></div><strong id="computer-name">—</strong><small>Устройство, на котором запущен хаб</small></article>
+        <article class="status-card"><div class="card-top"><span>Нейросеть</span><span class="card-icon">✳</span></div><strong id="lm-status">Проверка…</strong><small id="model-name">LM Studio · локальный API</small></article>
+      </section>
+
+      <section class="chat-panel">
+        <div class="chat-heading"><div><span class="eyebrow">AI-ПОМОЩНИК</span><h2>Локальный чат</h2></div><span class="connection" id="chat-connection">Проверка подключения</span></div>
+        <div id="messages" class="messages"><div class="message assistant"><span class="avatar">L</span><div><b>LOCAL-HUB</b><p>Привет! Здесь будет единый чат управления. Когда подключим LM Studio, можно будет общаться с локальной моделью прямо отсюда.</p></div></div></div>
+        <form id="chat-form" class="chat-form"><input id="chat-input" autocomplete="off" placeholder="Напиши сообщение…" maxlength="4000"><button id="send-button" type="submit">Отправить <span>↑</span></button></form>
+        <div class="hint">Сообщения отправляются только в LM Studio на этом компьютере.</div>
+      </section>
+      <footer>LOCAL-HUB <span>•</span> ранняя версия 0.1.0</footer>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
