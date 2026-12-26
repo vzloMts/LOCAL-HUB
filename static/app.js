@@ -1,7 +1,7 @@
 const $ = id => document.getElementById(id);
 let internetAvailable = false;
 
-const MYAI_URL = "http://127.0.0.1:8010";
+const MYAI_URL = "http://192.168.1.44:8010";
 
 document.querySelectorAll(".search-type").forEach(button => {
   button.addEventListener("click", () => {
