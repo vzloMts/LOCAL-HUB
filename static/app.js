@@ -19,9 +19,8 @@ function showEmpty(title, description) {
 }
 function renderResults(items, query) {
   $("results").innerHTML = "";
-  $("results-title").textContent = query ? "Результаты поиска" : "Готов к поиску";
-  $("result-count").textContent = query ? items.length + " найдено" : "";
-  if (!query) return showEmpty("Попробуй что-нибудь найти", "Результаты появятся здесь.");
+  $("results-title").textContent = query ? "Результаты поиска: "+query : "Результаты поиска";
+  $("result-count").textContent = items.length + " найдено";
   if (!items.length) return showEmpty("Ничего не найдено", "Попробуй изменить запрос.");
   for (const item of items) {
     const card = document.createElement("article"); card.className = "result";
@@ -35,13 +34,34 @@ function renderResults(items, query) {
     card.append(main,link); $("results").append(card);
   }
 }
-$("search-form").addEventListener("submit", async event => {
-  event.preventDefault();
-  const q = $("query").value.trim();
+async function runSearch(query, updateAddress=true) {
+  const q=query.trim();
   if (!q) return;
-  $("results-title").textContent = "Ищем…"; $("result-count").textContent = "";
-  try { const data = await api("/api/search?q="+encodeURIComponent(q)); renderResults(data.results,q); }
-  catch(error) { showEmpty("Ошибка поиска",error.message); }
+  $("home-view").hidden=true;
+  $("results-view").hidden=false;
+  $("results-query").value=q;
+  $("results-title").textContent="Ищем…";
+  $("result-count").textContent="";
+  $("results").innerHTML="";
+  if(updateAddress) history.pushState({query:q},"","/search?q="+encodeURIComponent(q));
+  try {
+    const data=await api("/api/search?q="+encodeURIComponent(q));
+    renderResults(data.results,q);
+  } catch(error) {
+    showEmpty("Не удалось выполнить поиск",error.message);
+  }
+}
+function showHome(updateAddress=false) {
+  $("results-view").hidden=true;
+  $("home-view").hidden=false;
+  if(updateAddress) history.pushState({},"","/");
+}
+$("search-form").addEventListener("submit",event=>{event.preventDefault();runSearch($("query").value);});
+$("results-search-form").addEventListener("submit",event=>{event.preventDefault();runSearch($("results-query").value);});
+window.addEventListener("popstate",()=>{
+  const q=new URLSearchParams(location.search).get("q");
+  if(location.pathname==="/search" && q) runSearch(q,false);
+  else showHome();
 });
 async function updateNetworkStatus() {
   const badge=$("network-status");
@@ -54,5 +74,7 @@ async function updateNetworkStatus() {
     badge.querySelector("span").textContent="Нет подключения к серверу";
   }
 }
+const initialQuery=new URLSearchParams(location.search).get("q");
+if(location.pathname==="/search" && initialQuery) runSearch(initialQuery,false);
 updateNetworkStatus();
 setInterval(updateNetworkStatus,10000);
