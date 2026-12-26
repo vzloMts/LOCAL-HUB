@@ -1,5 +1,26 @@
 const $ = id => document.getElementById(id);
 let internetAvailable = false;
+let selectedType = "web";
+
+const searchDestinations = {
+  web: q => "https://www.google.com/search?q=" + encodeURIComponent(q),
+  images: q => "https://www.google.com/search?tbm=isch&q=" + encodeURIComponent(q),
+  videos: q => "https://www.google.com/search?tbm=vid&q=" + encodeURIComponent(q),
+  news: q => "https://www.google.com/search?tbm=nws&q=" + encodeURIComponent(q),
+  maps: q => "https://www.google.com/maps/search/" + encodeURIComponent(q),
+  ai: q => "https://www.google.com/search?udm=50&q=" + encodeURIComponent(q)
+};
+
+document.querySelectorAll(".search-type").forEach(button => {
+  button.addEventListener("click", () => {
+    selectedType = button.dataset.type;
+    document.querySelectorAll(".search-type").forEach(item => {
+      item.classList.toggle("active", item === button);
+    });
+    $("search-message").textContent = "Выбран раздел: " + button.textContent + ".";
+    $("query").focus();
+  });
+});
 
 async function checkInternet() {
   const badge = $("network-status");
@@ -17,7 +38,7 @@ async function checkInternet() {
     internetAvailable = true;
     badge.className = "network-status online";
     badge.querySelector("span").textContent = "Интернет подключён";
-    $("search-message").textContent = "Поиск выполняется через Google.";
+    $("search-message").textContent = "Выбери категорию и введи запрос.";
   } catch {
     internetAvailable = false;
     badge.className = "network-status offline";
@@ -40,7 +61,7 @@ $("search-form").addEventListener("submit", async event => {
   button.disabled = false;
   button.textContent = "Найти";
   if (!internetAvailable) return;
-  window.location.href = "https://www.google.com/search?q=" + encodeURIComponent(query);
+  window.location.href = searchDestinations[selectedType](query);
 });
 
 checkInternet();
