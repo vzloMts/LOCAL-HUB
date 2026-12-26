@@ -4,55 +4,37 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10131b">
-  <title>LOCAL-HUB — Локальный поиск</title>
+  <title>Поиск</title>
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
   <main class="page">
     <header class="topbar">
-      <a class="brand" href="/"><span class="brand-mark">L</span><span><b>LOCAL-HUB</b><small>Локальная поисковая система</small></span></a>
-      <span class="local-pill"><i></i> Только локальная сеть</span>
+      <div class="brand-mark" aria-hidden="true">⌕</div>
+      <div id="network-status" class="network-status checking"><i></i><span>Проверяем подключение…</span></div>
     </header>
 
     <section class="hero">
-      <div class="eyebrow">ТВОИ ФАЙЛЫ. ОДИН ПОИСК.</div>
-      <h1>Найди нужное.</h1>
-      <p>Поиск по подключённым папкам и содержимому документов.</p>
+      <div class="eyebrow">ЛОКАЛЬНЫЙ ПОИСК</div>
+      <h1 id="greeting">Что будем искать?</h1>
+      <p>Введи запрос — я поищу среди доступных файлов.</p>
       <form id="search-form" class="search-box">
         <span class="search-icon">⌕</span>
-        <input id="query" type="search" placeholder="Например: договор практика, отчёт, фото…" autocomplete="off" maxlength="200">
+        <input id="query" type="search" placeholder="Поиск файлов и документов…" autocomplete="off" maxlength="200">
         <button type="submit">Найти <span>↵</span></button>
       </form>
-      <div class="search-note">Поиск работает по локальному индексу. Интернет не требуется.</div>
     </section>
 
     <section class="results-section">
       <div class="results-head">
-        <div><div class="eyebrow">РЕЗУЛЬТАТЫ</div><h2 id="results-title">Готов к поиску</h2></div>
+        <div><div class="eyebrow">ПОИСК</div><h2 id="results-title">Готов к поиску</h2></div>
         <span id="result-count" class="count"></span>
       </div>
       <div id="results" class="results">
-        <div class="empty-state"><span class="empty-icon">⌕</span><b>Введи запрос</b><p>Результаты из подключённых папок появятся здесь.</p></div>
+        <div class="empty-state"><span class="empty-icon">⌕</span><b>Попробуй что-нибудь найти</b><p>Результаты появятся здесь.</p></div>
       </div>
     </section>
-
-    <section class="sources-panel">
-      <div class="results-head">
-        <div><div class="eyebrow">ИСТОЧНИКИ</div><h2>Подключённые папки</h2></div>
-        <button id="refresh-sources" class="secondary">Обновить список</button>
-      </div>
-      <div class="add-source">
-        <input id="source-path" type="text" placeholder="Путь к папке, например C:\\Users\\Имя\\Documents или \\\\PC\\Share">
-        <button id="add-source">Подключить</button>
-      </div>
-      <div id="sources" class="source-list"><p class="muted">Загрузка списка…</p></div>
-      <div class="index-actions">
-        <div><b id="index-state">Индекс ещё не обновлялся</b><small>Сканируются только подключённые папки.</small></div>
-        <button id="rebuild" class="secondary">Обновить индекс</button>
-      </div>
-      <p class="security-note">Подключай только папки, к которым разрешён доступ. LOCAL-HUB выдаёт найденные файлы через сервер, поэтому доступ к панели следует ограничивать своей доверенной сетью.</p>
-    </section>
-    <footer>LOCAL-HUB <span>•</span> локальный поиск · ранняя версия</footer>
+    <footer>Локальный поиск <span>•</span> ваши данные остаются в вашей сети</footer>
   </main>
   <script src="/static/app.js"></script>
 </body>
