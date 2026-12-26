@@ -145,3 +145,30 @@ body{--accent-soft:color-mix(in srgb,var(--accent) 23%,var(--panel))}
 .settings-footer button:hover{text-decoration:underline}
 @media(max-width:650px){.page{padding:17px 13px}.hero{padding:95px 0 42px}#clock-time{font-size:clamp(56px,16vw,82px)}.clock{margin-bottom:34px}.search-box{padding-left:12px}.search-box button{padding:11px 12px}.network-status{padding:7px 9px;font-size:11px}.topbar-actions{gap:7px}.settings-dialog{padding:20px}.theme-options{gap:7px}.theme-option{padding:6px}.theme-name{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+
+/* Cosmic Pulse — отдельная космическая тема */
+body[data-theme="cosmos"]{--bg:#030611;--panel:#0b1222dd;--panel-soft:#111b30;--line:#344563;--glow:#142b55}
+body[data-theme="cosmos"]:before{background:radial-gradient(ellipse at 78% 46%,#173b6c55 0%,transparent 34%),radial-gradient(ellipse at 18% 82%,#4b214b44 0%,transparent 38%),radial-gradient(ellipse at 48% 10%,#14264a55 0%,transparent 45%),linear-gradient(115deg,#02040b 0%,#071022 48%,#03040b 100%);opacity:1}
+body[data-theme="cosmos"] .ambient{opacity:0!important}
+body[data-theme="cosmos"] .ambient-cosmos{display:block;opacity:1!important;z-index:-1;background-image:radial-gradient(1px 1px at 7% 13%,#fff 98%,transparent),radial-gradient(1px 1px at 18% 38%,#b9d8ff 98%,transparent),radial-gradient(1.5px 1.5px at 33% 17%,#fff 98%,transparent),radial-gradient(1px 1px at 58% 23%,#fff 98%,transparent),radial-gradient(1px 1px at 69% 72%,#c6dcff 98%,transparent),radial-gradient(1.5px 1.5px at 92% 18%,#fff 98%,transparent),radial-gradient(1px 1px at 84% 88%,#fff 98%,transparent),radial-gradient(1px 1px at 43% 91%,#d7caff 98%,transparent),radial-gradient(1px 1px at 12% 76%,#fff 98%,transparent),radial-gradient(1px 1px at 97% 54%,#fff 98%,transparent);background-size:100% 100%}
+body[data-theme="cosmos"] .ambient-cosmos:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 80% 47%,#f0a85a22 0%,transparent 23%),radial-gradient(ellipse at 78% 49%,#5f86ff20 0%,transparent 35%),radial-gradient(ellipse at 15% 70%,#1d4e8b22 0%,transparent 35%);filter:blur(20px)}
+.cosmos-planet{position:absolute;display:block;border-radius:50%;box-shadow:inset -18px -14px 28px #000b, inset 7px 5px 16px #ffffff30,0 0 35px #6aaaff22}
+.cosmos-planet.gas{width:clamp(100px,15vw,220px);aspect-ratio:1;left:-3%;top:12%;background:repeating-linear-gradient(175deg,#b9a58b 0 9px,#796e7e 10px 18px,#d2b99c 19px 25px,#4c5875 26px 34px);box-shadow:inset -24px -15px 34px #000c,0 0 35px #9b8cb833}
+.cosmos-planet.gas:after{content:"";position:absolute;left:-22%;top:34%;width:145%;height:34%;border:5px solid #c5b7a577;border-left-color:#d4c7b055;border-right-color:#e4d4b899;border-radius:50%;transform:rotate(-17deg);box-shadow:0 0 12px #d9c6a855}
+.cosmos-planet.earth{width:clamp(100px,17vw,245px);aspect-ratio:1;left:2%;bottom:-9%;background:radial-gradient(ellipse at 34% 32%,#8bc9e9 0 8%,transparent 9%),radial-gradient(ellipse at 62% 56%,#4e9a6d 0 17%,transparent 18%),radial-gradient(ellipse at 35% 65%,#8eaa6b 0 12%,transparent 13%),radial-gradient(circle at 35% 28%,#4c9ac4,#153a70 67%,#07152e)}
+.cosmos-planet.red{width:clamp(70px,9vw,130px);aspect-ratio:1;right:3%;bottom:8%;background:radial-gradient(circle at 32% 28%,#d69a72,#914b3e 48%,#321d2b 82%)}
+.cosmos-planet.moon{width:clamp(25px,3vw,44px);aspect-ratio:1;left:39%;top:23%;background:radial-gradient(circle at 32% 25%,#e0d9ca,#777b87 65%,#272c3c)}
+.cosmos-pulsar{position:absolute;right:clamp(8%,12vw,18%);top:47%;width:clamp(12px,1.7vw,23px);aspect-ratio:1;border-radius:50%;background:#f3fcff;box-shadow:0 0 12px 5px #c8efff,0 0 35px 16px #5eaeff,0 0 90px 35px #438bff88}
+.cosmos-pulsar:before{content:"";position:absolute;width:clamp(190px,32vw,460px);height:clamp(58px,9vw,120px);left:50%;top:50%;transform:translate(-50%,-50%) rotate(-22deg);border-radius:50%;border:7px solid #ffbd7955;border-left-color:#a9dfffcc;border-right-color:#ff9e59aa;box-shadow:0 0 18px #ffa95d88,inset 0 0 22px #73baff66;filter:blur(1px)}
+.cosmos-pulsar:after{content:"";position:absolute;left:50%;top:50%;width:3px;height:clamp(230px,38vw,520px);transform:translate(-50%,-50%);background:linear-gradient(to bottom,transparent,#9bdcff55 18%,#dff8ff 48%,#9bdcff55 82%,transparent);box-shadow:0 0 18px 5px #64baff99;filter:blur(2px)}
+body[data-theme="cosmos"] .hero{z-index:1}
+body[data-theme="cosmos"] .clock,#search-form,.search-types{position:relative;z-index:2}
+body[data-theme="cosmos"] .clock{ text-shadow:0 2px 22px #020611}
+body[data-theme="cosmos"] .search-box{background:#07101fbb;border-color:#789ac766;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 15px 55px #0009,0 0 25px #579fff18}
+body[data-theme="cosmos"] .search-box:focus-within{border-color:#9bdcff;box-shadow:0 0 0 3px #68baff22,0 0 28px #3e9dff44,0 15px 55px #0009}
+body[data-theme="cosmos"] .search-box button{background:linear-gradient(135deg,#a9dfff,#718ff2);color:#07101c}
+body[data-theme="cosmos"] .search-type{background:#122441dd;border-color:#6b9dd2;color:#eaf5ff}
+body.no-glow[data-theme="cosmos"]:before{opacity:0}
+body.no-glow[data-theme="cosmos"] .ambient-cosmos{opacity:.35!important}
+.preview-cosmos{background:radial-gradient(circle at 78% 48%,#d8f6ff 0 2%,#398fff 5%,transparent 22%),radial-gradient(ellipse at 78% 48%,#d58b54 0 3%,transparent 38%),radial-gradient(circle at 12% 85%,#276a9e 0 12%,transparent 13%),linear-gradient(120deg,#02040b,#0b1c39 55%,#03040b)}
+@media(prefers-reduced-motion:reduce){.cosmos-pulsar:before,.cosmos-pulsar:after{animation:none}}
