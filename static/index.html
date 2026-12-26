@@ -3,34 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
-  <title>LOCAL-HUB</title>
+  <meta name="theme-color" content="#0b0e14">
+  <title>NEXUS</title>
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
   <main class="page">
     <header class="topbar">
-      <a class="brand" href="/" aria-label="На главную">LOCAL-HUB</a>
+      <a class="brand" href="/" aria-label="На главную">NEXUS</a>
       <div id="network-status" class="network-status checking"><i></i><span>Проверяем интернет…</span></div>
     </header>
     <section id="home-view" class="hero">
-      <div class="google-logo" aria-label="Google">
-        <span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span>
-      </div>
+      <div class="hero-mark">NEXUS</div>
       <form id="search-form" class="search-box">
         <span class="search-icon">⌕</span>
-        <input id="query" type="search" placeholder="Введите поисковый запрос…" autocomplete="off" maxlength="2048">
+        <input id="query" type="search" placeholder="Что будем искать?" autocomplete="off" maxlength="2048">
         <button type="submit">Найти</button>
       </form>
       <nav class="search-types" aria-label="Тип поиска">
-        <button class="search-type active" type="button" data-type="web">Все</button>
-        <button class="search-type" type="button" data-type="images">Картинки</button>
-        <button class="search-type" type="button" data-type="videos">Видео</button>
-        <button class="search-type" type="button" data-type="news">Новости</button>
-        <button class="search-type" type="button" data-type="maps">Карты</button>
-        <button class="search-type" type="button" data-type="ai">ИИ</button>
+        <button class="search-type active" type="button" data-type="ai">ИИ</button>
       </nav>
-      <p id="search-message" class="message">Выбери категорию и введи запрос.</p>
+      <p id="search-message" class="message">Поиск с помощью искусственного интеллекта.</p>
     </section>
   </main>
   <script src="/static/app.js"></script>
