@@ -1,7 +1,7 @@
 const $ = id => document.getElementById(id);
 const MYAI_URL = "http://192.168.1.44:8010";
 const settingsDialog = $("settings-dialog");
-const validThemes = ["midnight", "purple", "graphite"];
+const validThemes = ["midnight", "purple", "graphite", "neon"];
 const validAccents = ["blue", "purple", "cyan", "green", "orange", "pink"];
 
 function readSettings() {
