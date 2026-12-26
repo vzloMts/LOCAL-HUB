@@ -3,39 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10131b">
+  <meta name="theme-color" content="#ffffff">
   <title>Поиск</title>
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
   <main class="page">
     <header class="topbar">
-      <a class="brand-mark" href="/" aria-label="На главную">⌕</a>
-      <div id="network-status" class="network-status checking"><i></i><span>Проверяем подключение…</span></div>
+      <a class="brand" href="/" aria-label="На главную">LOCAL-HUB</a>
+      <div id="network-status" class="network-status checking"><i></i><span>Проверяем интернет…</span></div>
     </header>
-
     <section id="home-view" class="hero">
-      <div class="eyebrow">ПОИСК</div>
-      <h1 id="greeting">Что будем искать?</h1>
-      <p>Введи запрос, чтобы найти нужный файл.</p>
+      <div class="google-logo" aria-label="Google">
+        <span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span>
+      </div>
+      <h1>Поиск в интернете</h1>
       <form id="search-form" class="search-box">
         <span class="search-icon">⌕</span>
-        <input id="query" type="search" placeholder="Поиск файлов и документов…" autocomplete="off" maxlength="200">
-        <button type="submit">Найти <span>↵</span></button>
+        <input id="query" type="search" placeholder="Введите поисковый запрос…" autocomplete="off" maxlength="2048">
+        <button type="submit">Найти</button>
       </form>
-    </section>
-
-    <section id="results-view" class="results-page" hidden>
-      <form id="results-search-form" class="search-box compact-search">
-        <span class="search-icon">⌕</span>
-        <input id="results-query" type="search" placeholder="Поиск файлов и документов…" autocomplete="off" maxlength="200">
-        <button type="submit">Найти <span>↵</span></button>
-      </form>
-      <div class="results-head">
-        <div><div class="eyebrow">РЕЗУЛЬТАТЫ</div><h2 id="results-title">Результаты поиска</h2></div>
-        <span id="result-count" class="count"></span>
-      </div>
-      <div id="results" class="results"></div>
+      <p id="search-message" class="message">Поиск выполняется через Google.</p>
     </section>
   </main>
   <script src="/static/app.js"></script>
