@@ -2,14 +2,7 @@ const $ = id => document.getElementById(id);
 let internetAvailable = false;
 let selectedType = "ai";
 
-const searchDestinations = {
-  web: q => "https://www.google.com/search?q=" + encodeURIComponent(q),
-  images: q => "https://www.google.com/search?tbm=isch&q=" + encodeURIComponent(q),
-  videos: q => "https://www.google.com/search?tbm=vid&q=" + encodeURIComponent(q),
-  news: q => "https://www.google.com/search?tbm=nws&q=" + encodeURIComponent(q),
-  maps: q => "https://yandex.ru/maps/?text=" + encodeURIComponent(q),
-  ai: () => "http://192.168.1.44:8010"
-};
+const MYAI_URL = "http://127.0.0.1:8010";
 
 document.querySelectorAll(".search-type").forEach(button => {
   button.addEventListener("click", () => {
@@ -17,7 +10,13 @@ document.querySelectorAll(".search-type").forEach(button => {
     document.querySelectorAll(".search-type").forEach(item => {
       item.classList.toggle("active", item === button);
     });
-    $("search-message").textContent = "Открытие локального ИИ MyAI.";
+
+    if (selectedType === "ai") {
+      window.location.assign(MYAI_URL);
+      return;
+    }
+
+    $("search-message").textContent = "Выбран режим поиска.";
     $("query").focus();
   });
 });
@@ -38,18 +37,18 @@ async function checkInternet() {
     internetAvailable = true;
     badge.className = "network-status online";
     badge.querySelector("span").textContent = "Интернет подключён";
-    $("search-message").textContent = "Открытие локального ИИ MyAI.";
+    $("search-message").textContent = "Нажми «ИИ», чтобы открыть MyAI.";
   } catch {
     internetAvailable = false;
     badge.className = "network-status offline";
     badge.querySelector("span").textContent = "Нет подключения к интернету";
-    $("search-message").textContent = "Интернет недоступен. Локальный MyAI всё равно можно открыть.";
+    $("search-message").textContent = "Интернет недоступен. MyAI работает локально.";
   }
 }
 
 $("search-form").addEventListener("submit", event => {
   event.preventDefault();
-  window.location.assign(searchDestinations.ai());
+  window.location.assign(MYAI_URL);
 });
 
 checkInternet();
