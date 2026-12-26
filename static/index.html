@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Поиск</title>
+  <title>LOCAL-HUB</title>
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
@@ -17,13 +17,20 @@
       <div class="google-logo" aria-label="Google">
         <span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span>
       </div>
-      <h1>Поиск в интернете</h1>
       <form id="search-form" class="search-box">
         <span class="search-icon">⌕</span>
         <input id="query" type="search" placeholder="Введите поисковый запрос…" autocomplete="off" maxlength="2048">
         <button type="submit">Найти</button>
       </form>
-      <p id="search-message" class="message">Поиск выполняется через Google.</p>
+      <nav class="search-types" aria-label="Тип поиска">
+        <button class="search-type active" type="button" data-type="web">Все</button>
+        <button class="search-type" type="button" data-type="images">Картинки</button>
+        <button class="search-type" type="button" data-type="videos">Видео</button>
+        <button class="search-type" type="button" data-type="news">Новости</button>
+        <button class="search-type" type="button" data-type="maps">Карты</button>
+        <button class="search-type" type="button" data-type="ai">ИИ</button>
+      </nav>
+      <p id="search-message" class="message">Выбери категорию и введи запрос.</p>
     </section>
   </main>
   <script src="/static/app.js"></script>
