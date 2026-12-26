@@ -33,6 +33,8 @@ body.no-glow .ambient{opacity:0!important}
 .ambient-orbs i:nth-child(9){left:96%;top:39%;width:30px;animation-delay:-6s}
 @keyframes orb-drift{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(9px,-22px,0)}}
 body[data-theme="purple"]{--bg:#100b16;--panel:#1b1424;--panel-soft:#241a30;--line:#40304f;--glow:#48255e}
+body[data-theme="purple"]:before{background:radial-gradient(ellipse 75% 48% at 8% 105%,#57218a99 0%,#48206f66 30%,transparent 72%),radial-gradient(ellipse 70% 38% at 55% 110%,#39206f77 0%,#29205a44 38%,transparent 75%),radial-gradient(ellipse 55% 30% at 100% 108%,#25245f55 0%,transparent 72%),linear-gradient(180deg,#09090d 0%,#0d0a13 58%,#100b18 100%)}
+body[data-theme="purple"] .ambient-waves{opacity:0!important}
 body[data-theme="graphite"]{--bg:#090a0c;--panel:#17191d;--panel-soft:#202328;--line:#555b63;--glow:#282d34}
 body[data-theme="graphite"] .ambient-orbs{opacity:1}
 body[data-theme="graphite"] .ambient-orbs i{background:radial-gradient(circle at 28% 22%,#aeb4bd 0%,#656c76 13%,#30353c 43%,#111418 76%);box-shadow:inset -13px -16px 25px #000c,inset 5px 5px 15px #ffffff12,0 18px 38px #000a;filter:saturate(.35)}
@@ -110,7 +112,7 @@ body{--accent-soft:color-mix(in srgb,var(--accent) 23%,var(--panel))}
 .theme-option.selected{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
 .theme-preview{display:block;height:56px;border-radius:8px;border:1px solid #ffffff20}
 .preview-midnight{background:radial-gradient(ellipse at 50% 0%,#304775,transparent 70%),#0b0e14}
-.preview-purple{background:radial-gradient(ellipse at 50% 0%,#673a83,transparent 70%),#100b16}
+.preview-purple{background:radial-gradient(ellipse at 8% 110%,#57218a 0%,transparent 68%),radial-gradient(ellipse at 55% 110%,#39206f 0%,transparent 70%),linear-gradient(180deg,#09090d,#100b18)}
 .preview-graphite{background:radial-gradient(ellipse at 50% 0%,#59616a,transparent 70%),#101214}
 .preview-neon{background:radial-gradient(ellipse at 50% 85%,#ff3da4 0%,transparent 40%),radial-gradient(ellipse at 50% 65%,#a83cff 0%,transparent 65%),#09070f}
 .theme-name{font-size:11px;font-weight:700;white-space:nowrap}
