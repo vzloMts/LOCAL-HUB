@@ -16,7 +16,6 @@
         <button id="open-settings" class="icon-button" type="button" aria-label="Настройки" title="Настройки">⚙</button>
       </div>
     </header>
-
     <section id="home-view" class="hero">
       <div class="hero-mark">NEXUS</div>
       <div class="clock">
@@ -46,33 +45,28 @@
       <h3>Оформление</h3>
       <p class="setting-description">Выбери цветовую тему NEXUS</p>
       <div class="theme-options">
-        <button class="theme-option selected" type="button" data-theme-choice="midnight">
-          <span class="theme-preview preview-midnight"></span>
-          <span class="theme-name">Midnight Blue</span>
-          <span class="theme-check">✓</span>
-        </button>
-        <button class="theme-option" type="button" data-theme-choice="purple">
-          <span class="theme-preview preview-purple"></span>
-          <span class="theme-name">Dark Purple</span>
-          <span class="theme-check">✓</span>
-        </button>
-        <button class="theme-option" type="button" data-theme-choice="graphite">
-          <span class="theme-preview preview-graphite"></span>
-          <span class="theme-name">Graphite</span>
-          <span class="theme-check">✓</span>
-        </button>
+        <button class="theme-option selected" type="button" data-theme-choice="midnight"><span class="theme-preview preview-midnight"></span><span class="theme-name">Midnight Blue</span><span class="theme-check">✓</span></button>
+        <button class="theme-option" type="button" data-theme-choice="purple"><span class="theme-preview preview-purple"></span><span class="theme-name">Dark Purple</span><span class="theme-check">✓</span></button>
+        <button class="theme-option" type="button" data-theme-choice="graphite"><span class="theme-preview preview-graphite"></span><span class="theme-name">Graphite</span><span class="theme-check">✓</span></button>
+      </div>
+    </section>
+
+    <section class="setting-section">
+      <h3>Цвет элементов</h3>
+      <p class="setting-description">Цвет кнопок, подсветки и акцентов</p>
+      <div class="accent-options" role="group" aria-label="Цвет элементов">
+        <button class="accent-swatch selected" type="button" data-accent="blue" aria-label="Синий" title="Синий"><span style="--swatch:#91a0ff"></span></button>
+        <button class="accent-swatch" type="button" data-accent="purple" aria-label="Фиолетовый" title="Фиолетовый"><span style="--swatch:#c18cff"></span></button>
+        <button class="accent-swatch" type="button" data-accent="cyan" aria-label="Бирюзовый" title="Бирюзовый"><span style="--swatch:#55d6d0"></span></button>
+        <button class="accent-swatch" type="button" data-accent="green" aria-label="Зелёный" title="Зелёный"><span style="--swatch:#68d391"></span></button>
+        <button class="accent-swatch" type="button" data-accent="orange" aria-label="Оранжевый" title="Оранжевый"><span style="--swatch:#ffad66"></span></button>
+        <button class="accent-swatch" type="button" data-accent="pink" aria-label="Розовый" title="Розовый"><span style="--swatch:#f18acb"></span></button>
       </div>
     </section>
 
     <section class="setting-section setting-row">
-      <div>
-        <h3>Фоновое свечение</h3>
-        <p class="setting-description">Мягкий свет на заднем фоне</p>
-      </div>
-      <label class="switch">
-        <input id="glow-toggle" type="checkbox" checked>
-        <span class="switch-track"></span>
-      </label>
+      <div><h3>Фоновое свечение</h3><p class="setting-description">Мягкий свет на заднем фоне</p></div>
+      <label class="switch"><input id="glow-toggle" type="checkbox" checked><span class="switch-track"></span></label>
     </section>
 
     <div class="settings-footer">
@@ -80,7 +74,6 @@
       <button id="reset-settings" type="button">Сбросить</button>
     </div>
   </dialog>
-
   <script src="/static/app.js"></script>
 </body>
 </html>
