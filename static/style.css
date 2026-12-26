@@ -33,7 +33,20 @@ body.no-glow .ambient{opacity:0!important}
 .ambient-orbs i:nth-child(9){left:96%;top:39%;width:30px;animation-delay:-6s}
 @keyframes orb-drift{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(9px,-22px,0)}}
 body[data-theme="purple"]{--bg:#100b16;--panel:#1b1424;--panel-soft:#241a30;--line:#40304f;--glow:#48255e}
-body[data-theme="graphite"]{--bg:#101214;--panel:#1a1d20;--panel-soft:#23272b;--line:#3a4046;--glow:#3b4249}
+body[data-theme="graphite"]{--bg:#090a0c;--panel:#17191d;--panel-soft:#202328;--line:#555b63;--glow:#282d34}
+body[data-theme="graphite"] .ambient-orbs{opacity:1}
+body[data-theme="graphite"] .ambient-orbs i{background:radial-gradient(circle at 28% 22%,#aeb4bd 0%,#656c76 13%,#30353c 43%,#111418 76%);box-shadow:inset -13px -16px 25px #000c,inset 5px 5px 15px #ffffff12,0 18px 38px #000a;filter:saturate(.35)}
+body[data-theme="graphite"] .ambient-orbs i:nth-child(1){left:14%;top:43%;width:clamp(100px,13vw,190px)}
+body[data-theme="graphite"] .ambient-orbs i:nth-child(2){left:29%;top:62%;width:clamp(58px,7vw,100px)}
+body[data-theme="graphite"] .ambient-orbs i:nth-child(3){left:75%;top:42%;width:clamp(125px,16vw,230px)}
+body[data-theme="graphite"] .ambient-orbs i:nth-child(4){left:87%;top:64%;width:clamp(55px,6vw,88px)}
+body[data-theme="graphite"] .ambient-orbs i:nth-child(5){left:51%;top:30%;width:clamp(85px,10vw,145px)}
+body[data-theme="graphite"] .ambient-orbs i:nth-child(n+6){display:none}
+body[data-theme="graphite"] .search-box{position:relative;background:#b9c0cc12;border:1px solid #dce2eb55;backdrop-filter:blur(20px) saturate(75%);-webkit-backdrop-filter:blur(20px) saturate(75%);box-shadow:0 18px 55px #0009,inset 0 1px 0 #ffffff20}
+body[data-theme="graphite"] .search-box:focus-within{background:#cbd2dc1c;border-color:#e4e8ef88;box-shadow:0 18px 55px #000a,inset 0 1px 0 #ffffff2b,0 0 0 1px #ffffff12}
+body[data-theme="graphite"] .search-box button{background:#d7dce3;color:#17191d}
+body[data-theme="graphite"] #clock-time{text-shadow:0 0 34px #cbd2dc33}
+body[data-theme="graphite"] #clock-date{color:#c0c6ce}
 body[data-theme="neon"]{--bg:#09070f;--panel:#151020;--panel-soft:#1d1429;--line:#49305d;--glow:#321344}
 body[data-theme="neon"] .ambient{opacity:0!important}
 body[data-theme="neon"] .search-box{position:relative;border-color:#9c4bd0;box-shadow:0 12px 55px #0008;transition:border-color .25s,box-shadow .25s}
