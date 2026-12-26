@@ -2,6 +2,7 @@ const $ = id => document.getElementById(id);
 const MYAI_URL = "http://192.168.1.44:8010";
 const settingsDialog = $("settings-dialog");
 const validThemes = ["midnight", "purple", "graphite"];
+const validAccents = ["blue", "purple", "cyan", "green", "orange", "pink"];
 
 function readSettings() {
   try {
@@ -21,9 +22,11 @@ function saveSettings(settings) {
 
 function applySettings(settings) {
   const theme = validThemes.includes(settings.theme) ? settings.theme : "midnight";
+  const accent = validAccents.includes(settings.accent) ? settings.accent : "blue";
   const glow = settings.glow !== false;
 
   document.body.dataset.theme = theme;
+  document.body.dataset.accent = accent;
   document.body.classList.toggle("no-glow", !glow);
   $("glow-toggle").checked = glow;
 
@@ -32,9 +35,15 @@ function applySettings(settings) {
     button.classList.toggle("selected", selected);
     button.setAttribute("aria-pressed", String(selected));
   });
+
+  document.querySelectorAll("[data-accent]").forEach(button => {
+    const selected = button.dataset.accent === accent;
+    button.classList.toggle("selected", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  });
 }
 
-let currentSettings = { theme: "midnight", glow: true, ...readSettings() };
+let currentSettings = { theme: "midnight", accent: "blue", glow: true, ...readSettings() };
 applySettings(currentSettings);
 
 $("open-settings").addEventListener("click", () => settingsDialog.showModal());
@@ -59,6 +68,14 @@ document.querySelectorAll("[data-theme-choice]").forEach(button => {
   });
 });
 
+document.querySelectorAll("[data-accent]").forEach(button => {
+  button.addEventListener("click", () => {
+    currentSettings.accent = button.dataset.accent;
+    applySettings(currentSettings);
+    saveSettings(currentSettings);
+  });
+});
+
 $("glow-toggle").addEventListener("change", event => {
   currentSettings.glow = event.target.checked;
   applySettings(currentSettings);
@@ -66,7 +83,7 @@ $("glow-toggle").addEventListener("change", event => {
 });
 
 $("reset-settings").addEventListener("click", () => {
-  currentSettings = { theme: "midnight", glow: true };
+  currentSettings = { theme: "midnight", accent: "blue", glow: true };
   applySettings(currentSettings);
   saveSettings(currentSettings);
 });
