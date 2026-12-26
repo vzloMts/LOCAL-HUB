@@ -45,15 +45,7 @@ function applySettings(settings) {
     button.setAttribute("aria-pressed", String(selected));
   });
 
-  document.querySelectorAll("[data-neon-position]").forEach(button => {
-  button.addEventListener("click", () => {
-    currentSettings.neonPosition = button.dataset.neonPosition;
-    applySettings(currentSettings);
-    saveSettings(currentSettings);
-  });
-});
-
-document.querySelectorAll("[data-accent]").forEach(button => {
+  document.querySelectorAll("[data-accent]").forEach(button => {
     const selected = button.dataset.accent === accent;
     button.classList.toggle("selected", selected);
     button.setAttribute("aria-pressed", String(selected));
@@ -80,6 +72,14 @@ document.addEventListener("keydown", event => {
 document.querySelectorAll("[data-theme-choice]").forEach(button => {
   button.addEventListener("click", () => {
     currentSettings.theme = button.dataset.themeChoice;
+    applySettings(currentSettings);
+    saveSettings(currentSettings);
+  });
+});
+
+document.querySelectorAll("[data-neon-position]").forEach(button => {
+  button.addEventListener("click", () => {
+    currentSettings.neonPosition = button.dataset.neonPosition;
     applySettings(currentSettings);
     saveSettings(currentSettings);
   });
