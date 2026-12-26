@@ -10,7 +10,9 @@ import webbrowser
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
+
+from search_engine import add_source, get_file, list_sources, rebuild_index, remove_source, search
 
 # PyInstaller распаковывает ресурсы one-file EXE во временную папку _MEIPASS.
 BASE_DIR = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
@@ -25,9 +27,58 @@ class ChatRequest(BaseModel):
     message: str
 
 
+class SourceRequest(BaseModel):
+    path: str = Field(min_length=3, max_length=1000)
+
+
 @app.get("/")
 def home():
     return FileResponse(STATIC_DIR / "index.html")
+
+
+@app.get("/api/sources")
+def sources():
+    return {"sources": list_sources()}
+
+
+@app.post("/api/sources")
+def create_source(body: SourceRequest):
+    try:
+        source = add_source(body.path)
+        return {"source": source}
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+
+@app.delete("/api/sources/{source_id}")
+def delete_source(source_id: int):
+    if not remove_source(source_id):
+        raise HTTPException(status_code=404, detail="Папка не найдена.")
+    return {"ok": True}
+
+
+@app.post("/api/index/rebuild")
+def index_rebuild():
+    try:
+        return rebuild_index()
+    except Exception:
+        raise HTTPException(status_code=500, detail="Не удалось обновить индекс.")
+
+
+@app.get("/api/search")
+def search_files(q: str = "", limit: int = 60):
+    query = q.strip()
+    if len(query) > 200:
+        raise HTTPException(status_code=400, detail="Слишком длинный запрос.")
+    return {"results": search(query, max(1, min(limit, 100)))}
+
+
+@app.get("/api/files/{file_id}/open")
+def open_indexed_file(file_id: int):
+    path = get_file(file_id)
+    if path is None:
+        raise HTTPException(status_code=404, detail="Файл больше недоступен.")
+    return FileResponse(path, filename=path.name)
 
 
 @app.get("/api/health")
@@ -103,7 +154,7 @@ if __name__ == "__main__":
 
     def open_browser():
         time.sleep(1.2)
-        webbrowser.open("http://127.0.0.1:8000")
+        webbrowser.open("http://127.0.0.1:8080")
 
     threading.Thread(target=open_browser, daemon=True).start()
-    uvicorn.run(app, host="127.0.0.1", port=8000)
+    uvicorn.run(app, host="0.0.0.0", port=8080)
