@@ -18,19 +18,19 @@ body.no-glow .ambient{opacity:0!important}
 .ambient-cubes i:nth-child(7){left:94%;top:35%;width:19px;height:19px;border-color:#55d6d077;background:#55d6d022;animation-delay:-3s}
 .ambient-cubes i:nth-child(8){left:4%;top:83%;width:27px;height:27px;border-color:#ffad6677;background:#ffad6622;animation-delay:-6s}
 @keyframes cube-float{0%,100%{translate:0 0;rotate:0deg}50%{translate:12px -24px;rotate:25deg}}
-.ambient-waves:before,.ambient-waves:after{content:"";position:absolute;left:-25%;width:150%;height:84%;bottom:-38%;border-radius:50% 50% 0 0;border-top:2px solid #c18cff88;background:radial-gradient(ellipse at 50% 0%,#c18cff30,transparent 65%);filter:drop-shadow(0 0 22px #c18cff66);animation:wave-drift 9s ease-in-out infinite alternate}
-.ambient-waves:after{bottom:-48%;height:96%;border-color:#55d6d077;background:radial-gradient(ellipse at 50% 0%,#55d6d022,transparent 68%);animation-duration:13s;animation-direction:alternate-reverse}
+.ambient-waves:before,.ambient-waves:after{content:"";position:absolute;left:-15%;width:130%;height:42%;bottom:-22%;border-radius:50% 50% 0 0;border-top:2px solid #c18cff88;background:radial-gradient(ellipse at 50% 0%,#c18cff30,transparent 65%);filter:drop-shadow(0 0 22px #c18cff66);animation:wave-drift 9s ease-in-out infinite alternate}
+.ambient-waves:after{bottom:-28%;height:48%;border-color:#55d6d077;background:radial-gradient(ellipse at 50% 0%,#55d6d022,transparent 68%);animation-duration:13s;animation-direction:alternate-reverse}
 @keyframes wave-drift{from{transform:translateX(-3%) rotate(-2deg)}to{transform:translateX(3%) rotate(2deg)}}
-.ambient-orbs i{position:absolute;width:clamp(18px,3vw,46px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 25%,#ffffffdd 0 3%,#aeb7c8 12%,#596575 48%,#171d27 78%);box-shadow:inset -7px -9px 16px #0009,0 12px 30px #0008,0 0 22px #91a0ff25;animation:orb-drift 15s ease-in-out infinite}
-.ambient-orbs i:nth-child(1){left:9%;top:18%;width:38px}
-.ambient-orbs i:nth-child(2){left:25%;top:76%;width:22px;animation-delay:-4s}
-.ambient-orbs i:nth-child(3){left:79%;top:20%;width:55px;animation-delay:-7s}
-.ambient-orbs i:nth-child(4){left:91%;top:67%;width:31px;animation-delay:-2s}
-.ambient-orbs i:nth-child(5){left:56%;top:12%;width:17px;animation-delay:-9s}
-.ambient-orbs i:nth-child(6){left:46%;top:84%;width:43px;animation-delay:-5s}
-.ambient-orbs i:nth-child(7){left:4%;top:52%;width:25px;animation-delay:-11s}
-.ambient-orbs i:nth-child(8){left:69%;top:82%;width:19px;animation-delay:-3s}
-.ambient-orbs i:nth-child(9){left:96%;top:39%;width:15px;animation-delay:-6s}
+.ambient-orbs i{position:absolute;width:clamp(36px,6vw,92px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 25%,#ffffffdd 0 3%,#aeb7c8 12%,#596575 48%,#171d27 78%);box-shadow:inset -7px -9px 16px #0009,0 12px 30px #0008,0 0 22px #91a0ff25;animation:orb-drift 15s ease-in-out infinite}
+.ambient-orbs i:nth-child(1){left:9%;top:18%;width:76px}
+.ambient-orbs i:nth-child(2){left:25%;top:76%;width:44px;animation-delay:-4s}
+.ambient-orbs i:nth-child(3){left:79%;top:20%;width:110px;animation-delay:-7s}
+.ambient-orbs i:nth-child(4){left:91%;top:67%;width:62px;animation-delay:-2s}
+.ambient-orbs i:nth-child(5){left:56%;top:12%;width:34px;animation-delay:-9s}
+.ambient-orbs i:nth-child(6){left:46%;top:84%;width:86px;animation-delay:-5s}
+.ambient-orbs i:nth-child(7){left:4%;top:52%;width:50px;animation-delay:-11s}
+.ambient-orbs i:nth-child(8){left:69%;top:82%;width:38px;animation-delay:-3s}
+.ambient-orbs i:nth-child(9){left:96%;top:39%;width:30px;animation-delay:-6s}
 @keyframes orb-drift{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(9px,-22px,0)}}
 body[data-theme="purple"]{--bg:#100b16;--panel:#1b1424;--panel-soft:#241a30;--line:#40304f;--glow:#48255e}
 body[data-theme="graphite"]{--bg:#101214;--panel:#1a1d20;--panel-soft:#23272b;--line:#3a4046;--glow:#3b4249}
