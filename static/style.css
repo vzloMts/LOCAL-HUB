@@ -34,6 +34,11 @@ body.no-glow .ambient{opacity:0!important}
 @keyframes orb-drift{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(9px,-22px,0)}}
 body[data-theme="purple"]{--bg:#100b16;--panel:#1b1424;--panel-soft:#241a30;--line:#40304f;--glow:#48255e}
 body[data-theme="graphite"]{--bg:#101214;--panel:#1a1d20;--panel-soft:#23272b;--line:#3a4046;--glow:#3b4249}
+body[data-theme="neon"]{--bg:#09070f;--panel:#151020;--panel-soft:#1d1429;--line:#49305d;--glow:#321344}
+body[data-theme="neon"] .ambient{opacity:0!important}
+body[data-theme="neon"] .search-box{border-color:#9c4bd0;box-shadow:0 0 8px #a43bdb99,0 0 22px #a43bdb88,0 0 48px #ff3da455,0 12px 55px #0008;transition:border-color .25s,box-shadow .25s}
+body[data-theme="neon"] .search-box:focus-within{border-color:#ff69cf;box-shadow:0 0 10px #d84cff,0 0 30px #c13dffcc,0 0 65px #ff3da477,0 0 95px #ff3da433,0 12px 55px #0008}
+body.no-glow[data-theme="neon"] .search-box{box-shadow:0 12px 35px #0008}
 body[data-accent="purple"]{--accent:#c18cff}
 body[data-accent="cyan"]{--accent:#55d6d0}
 body[data-accent="green"]{--accent:#68d391}
@@ -76,7 +81,7 @@ body{--accent-soft:color-mix(in srgb,var(--accent) 23%,var(--panel))}
 .setting-section{padding:0 0 22px;margin-bottom:20px;border-bottom:1px solid var(--line)}
 .setting-section h3{margin:0;font-size:14px}
 .setting-description{margin:4px 0 13px;color:var(--muted);font-size:12px}
-.theme-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.theme-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .theme-option{position:relative;display:flex;flex-direction:column;gap:9px;min-width:0;padding:8px;border:1px solid var(--line);border-radius:13px;background:var(--panel-soft);color:var(--text);text-align:left;cursor:pointer;transition:border-color .2s,transform .2s}
 .theme-option:hover{transform:translateY(-2px);border-color:var(--accent)}
 .theme-option.selected{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
@@ -84,6 +89,7 @@ body{--accent-soft:color-mix(in srgb,var(--accent) 23%,var(--panel))}
 .preview-midnight{background:radial-gradient(ellipse at 50% 0%,#304775,transparent 70%),#0b0e14}
 .preview-purple{background:radial-gradient(ellipse at 50% 0%,#673a83,transparent 70%),#100b16}
 .preview-graphite{background:radial-gradient(ellipse at 50% 0%,#59616a,transparent 70%),#101214}
+.preview-neon{background:radial-gradient(ellipse at 50% 85%,#ff3da4 0%,transparent 40%),radial-gradient(ellipse at 50% 65%,#a83cff 0%,transparent 65%),#09070f}
 .theme-name{font-size:11px;font-weight:700;white-space:nowrap}
 .theme-check{display:none;position:absolute;right:13px;top:13px;width:18px;height:18px;border-radius:50%;background:var(--accent);color:#111522;font-size:12px;text-align:center;line-height:18px;font-weight:900}
 .theme-option.selected .theme-check{display:block}
