@@ -24,8 +24,17 @@ function applySettings(settings) {
   const theme = validThemes.includes(settings.theme) ? settings.theme : "midnight";
   const accent = validAccents.includes(settings.accent) ? settings.accent : "blue";
   const glow = settings.glow !== false;
+  const neonPosition = settings.neonPosition === "around" ? "around" : "top";
 
   document.body.dataset.theme = theme;
+  document.body.dataset.neonPosition = neonPosition;
+  $("neon-position-section").hidden = theme !== "neon";
+
+  document.querySelectorAll("[data-neon-position]").forEach(button => {
+    const selected = button.dataset.neonPosition === neonPosition;
+    button.classList.toggle("selected", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  });
   document.body.dataset.accent = accent;
   document.body.classList.toggle("no-glow", !glow);
   $("glow-toggle").checked = glow;
@@ -36,7 +45,15 @@ function applySettings(settings) {
     button.setAttribute("aria-pressed", String(selected));
   });
 
-  document.querySelectorAll("[data-accent]").forEach(button => {
+  document.querySelectorAll("[data-neon-position]").forEach(button => {
+  button.addEventListener("click", () => {
+    currentSettings.neonPosition = button.dataset.neonPosition;
+    applySettings(currentSettings);
+    saveSettings(currentSettings);
+  });
+});
+
+document.querySelectorAll("[data-accent]").forEach(button => {
     const selected = button.dataset.accent === accent;
     button.classList.toggle("selected", selected);
     button.setAttribute("aria-pressed", String(selected));
@@ -83,7 +100,7 @@ $("glow-toggle").addEventListener("change", event => {
 });
 
 $("reset-settings").addEventListener("click", () => {
-  currentSettings = { theme: "midnight", accent: "blue", glow: true };
+  currentSettings = { theme: "midnight", accent: "blue", glow: true, neonPosition: "top" };
   applySettings(currentSettings);
   saveSettings(currentSettings);
 });
