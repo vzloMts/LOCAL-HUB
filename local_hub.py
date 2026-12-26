@@ -1,16 +1,19 @@
 from pathlib import Path
+import json
 import os
 import socket
+import sys
 import urllib.error
 import urllib.request
-import json
+import webbrowser
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-BASE_DIR = Path(__file__).resolve().parent
+# PyInstaller распаковывает ресурсы one-file EXE во временную папку _MEIPASS.
+BASE_DIR = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
 STATIC_DIR = BASE_DIR / "static"
 LM_STUDIO_URL = os.getenv("LM_STUDIO_URL", "http://127.0.0.1:1234")
 
@@ -91,3 +94,16 @@ def chat(body: ChatRequest):
         )
     except (KeyError, IndexError, ValueError):
         raise HTTPException(status_code=502, detail="LM Studio вернула неожиданный ответ.")
+
+
+if __name__ == "__main__":
+    import threading
+    import time
+    import uvicorn
+
+    def open_browser():
+        time.sleep(1.2)
+        webbrowser.open("http://127.0.0.1:8000")
+
+    threading.Thread(target=open_browser, daemon=True).start()
+    uvicorn.run(app, host="127.0.0.1", port=8000)
