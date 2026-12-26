@@ -7,14 +7,22 @@
   <title>NEXUS</title>
   <link rel="stylesheet" href="/static/style.css">
 </head>
-<body>
+<body data-theme="midnight">
   <main class="page">
     <header class="topbar">
       <a class="brand" href="/" aria-label="На главную">NEXUS</a>
-      <div id="network-status" class="network-status checking"><i></i><span>Проверяем интернет…</span></div>
+      <div class="topbar-actions">
+        <div id="network-status" class="network-status checking"><i></i><span>Проверяем интернет…</span></div>
+        <button id="open-settings" class="icon-button" type="button" aria-label="Настройки" title="Настройки">⚙</button>
+      </div>
     </header>
+
     <section id="home-view" class="hero">
       <div class="hero-mark">NEXUS</div>
+      <div class="clock">
+        <span id="clock-time">--:--:--</span>
+        <span id="clock-date"></span>
+      </div>
       <form id="search-form" class="search-box">
         <input id="query" type="search" placeholder="Что будем искать?" autocomplete="off" maxlength="2048">
         <button type="submit">Найти</button>
@@ -24,6 +32,55 @@
       </nav>
     </section>
   </main>
+
+  <dialog id="settings-dialog" class="settings-dialog">
+    <div class="settings-header">
+      <div>
+        <span class="settings-kicker">ПЕРСОНАЛИЗАЦИЯ</span>
+        <h2>Настройки</h2>
+      </div>
+      <button id="close-settings" class="icon-button close-button" type="button" aria-label="Закрыть">×</button>
+    </div>
+
+    <section class="setting-section">
+      <h3>Оформление</h3>
+      <p class="setting-description">Выбери цветовую тему NEXUS</p>
+      <div class="theme-options">
+        <button class="theme-option selected" type="button" data-theme-choice="midnight">
+          <span class="theme-preview preview-midnight"></span>
+          <span class="theme-name">Midnight Blue</span>
+          <span class="theme-check">✓</span>
+        </button>
+        <button class="theme-option" type="button" data-theme-choice="purple">
+          <span class="theme-preview preview-purple"></span>
+          <span class="theme-name">Dark Purple</span>
+          <span class="theme-check">✓</span>
+        </button>
+        <button class="theme-option" type="button" data-theme-choice="graphite">
+          <span class="theme-preview preview-graphite"></span>
+          <span class="theme-name">Graphite</span>
+          <span class="theme-check">✓</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="setting-section setting-row">
+      <div>
+        <h3>Фоновое свечение</h3>
+        <p class="setting-description">Мягкий свет на заднем фоне</p>
+      </div>
+      <label class="switch">
+        <input id="glow-toggle" type="checkbox" checked>
+        <span class="switch-track"></span>
+      </label>
+    </section>
+
+    <div class="settings-footer">
+      <span>Настройки сохраняются автоматически</span>
+      <button id="reset-settings" type="button">Сбросить</button>
+    </div>
+  </dialog>
+
   <script src="/static/app.js"></script>
 </body>
 </html>
