@@ -172,3 +172,45 @@ body.no-glow[data-theme="cosmos"]:before{opacity:0}
 body.no-glow[data-theme="cosmos"] .ambient-cosmos{opacity:.35!important}
 .preview-cosmos{background:radial-gradient(circle at 78% 48%,#d8f6ff 0 2%,#398fff 5%,transparent 22%),radial-gradient(ellipse at 78% 48%,#d58b54 0 3%,transparent 38%),radial-gradient(circle at 12% 85%,#276a9e 0 12%,transparent 13%),linear-gradient(120deg,#02040b,#0b1c39 55%,#03040b)}
 @media(prefers-reduced-motion:reduce){.cosmos-pulsar:before,.cosmos-pulsar:after{animation:none}}
+
+
+/* Aetheria — сюрреалистичный мир кристаллов, островов и сияющей воды */
+body[data-theme="aetheria"]{--bg:#050b18;--panel:#0b1728dd;--panel-soft:#112239;--line:#39717c;--accent:#73e5d7;--glow:#124b59}
+body[data-theme="aetheria"]:before{background:radial-gradient(ellipse at 75% 38%,#5a3d9955 0%,transparent 34%),radial-gradient(ellipse at 20% 65%,#1d9e9870 0%,transparent 38%),radial-gradient(ellipse at 50% 0%,#193e6b66 0%,transparent 48%),linear-gradient(180deg,#050918 0%,#09182a 58%,#071523 100%);opacity:1}
+body[data-theme="aetheria"] .ambient{opacity:0!important}
+body[data-theme="aetheria"] .ambient-ether{display:block;opacity:1!important;z-index:-1;overflow:hidden;background-image:radial-gradient(1px 1px at 7% 13%,#fff 98%,transparent),radial-gradient(1px 1px at 18% 38%,#b9d8ff 98%,transparent),radial-gradient(1.5px 1.5px at 33% 17%,#fff 98%,transparent),radial-gradient(1px 1px at 58% 23%,#fff 98%,transparent),radial-gradient(1px 1px at 69% 72%,#c6dcff 98%,transparent),radial-gradient(1.5px 1.5px at 92% 18%,#fff 98%,transparent),radial-gradient(1px 1px at 84% 88%,#fff 98%,transparent),radial-gradient(1px 1px at 43% 91%,#d7caff 98%,transparent),radial-gradient(1px 1px at 12% 76%,#fff 98%,transparent)}
+body[data-theme="aetheria"] .ambient-ether:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 15%,#4fffe51a 40%,#b75cff1c 68%,transparent 88%),radial-gradient(ellipse at 45% 3%,#53ffb522,transparent 45%);filter:blur(22px)}
+.ether-island{position:absolute;width:clamp(150px,22vw,320px);height:clamp(90px,12vw,170px);clip-path:polygon(8% 18%,35% 0,74% 8%,100% 32%,81% 57%,64% 65%,48% 100%,29% 69%,0 48%);background:linear-gradient(145deg,#8b9b9c 0%,#334f65 34%,#142b46 65%,#071321 100%);filter:drop-shadow(0 15px 20px #000b);opacity:.88}
+.ether-island:before{content:"";position:absolute;inset:0 0 42%;background:linear-gradient(135deg,#83c9b8,#315c75 55%,#172b4d);clip-path:polygon(8% 18%,35% 0,74% 8%,100% 32%,81% 57%,45% 74%,0 48%);border-top:2px solid #a8fff0}
+.ether-island:after{content:"";position:absolute;left:45%;top:54%;width:4px;height:80%;background:linear-gradient(#b8fff8aa,transparent);filter:blur(4px);box-shadow:0 25px 16px #61e9e9aa}
+.island-left{left:-3%;top:24%;transform:rotate(-8deg)}
+.island-right{right:-8%;bottom:4%;width:clamp(140px,18vw,260px);height:clamp(80px,10vw,145px);transform:rotate(12deg) scaleX(-1);opacity:.55}
+.ether-portal{position:absolute;right:clamp(3%,8vw,13%);top:20%;width:clamp(230px,34vw,500px);height:clamp(230px,34vw,500px);border-radius:50%;transform:rotate(-24deg);background:repeating-conic-gradient(from 12deg,transparent 0deg 7deg,#74fff0aa 8deg 9deg,transparent 12deg 17deg,#bd79ff99 18deg 19deg,transparent 22deg 29deg);mask:radial-gradient(ellipse,transparent 0 31%,#000 34% 40%,transparent 43% 48%,#000 51% 56%,transparent 60%);filter:drop-shadow(0 0 18px #65f8ed) drop-shadow(0 0 38px #a95bff);animation:ether-turn 42s linear infinite}
+.ether-portal:before{content:"";position:absolute;inset:17%;border-radius:50%;border:2px solid #a5fff0aa;box-shadow:0 0 25px #5effef,inset 0 0 35px #8b5dff88;transform:rotate(30deg) scaleY(.55)}
+.ether-portal:after{content:"";position:absolute;inset:5%;border-radius:50%;border:1px solid #d5b6ff88;filter:blur(2px);box-shadow:0 0 25px #bd75ff}
+@keyframes ether-turn{to{rotate:360deg}}
+.ether-arch{position:absolute;right:2%;bottom:-3%;width:clamp(120px,18vw,260px);height:clamp(150px,22vw,310px);border:clamp(9px,1.3vw,18px) solid #7d8c9a88;border-bottom:0;border-radius:90px 90px 0 0;filter:drop-shadow(0 0 12px #61e9df66);opacity:.68}
+.ether-arch:before{content:"✧ ᚱ ✦ ᛟ ✧";position:absolute;top:24%;left:0;right:0;text-align:center;color:#8effe4;font-size:clamp(13px,2vw,24px);text-shadow:0 0 12px #4ffff0}
+.ether-lotus{position:absolute;width:clamp(65px,9vw,125px);height:clamp(35px,5vw,70px);border-radius:50%;background:radial-gradient(ellipse at 50% 100%,#eafff5 0 4%,#69ffe1 12%,#8c68ff66 40%,transparent 72%);filter:drop-shadow(0 0 16px #5affdd);opacity:.9}
+.ether-lotus:before,.ether-lotus:after{content:"";position:absolute;left:50%;bottom:0;width:45%;height:100%;border:2px solid #9effeb;border-radius:100% 0 100% 0;transform:translateX(-50%) rotate(-35deg);box-shadow:0 0 12px #57ffe0}
+.ether-lotus:after{transform:translateX(-50%) rotate(35deg) scaleX(-1)}
+.lotus-one{left:18%;bottom:5%}.lotus-two{left:57%;bottom:2%;transform:scale(.7)}
+.ether-jelly{position:absolute;width:clamp(35px,5vw,72px);height:clamp(45px,6vw,88px);border-radius:50% 50% 38% 38%;background:radial-gradient(ellipse at 50% 25%,#e9ffffdd,#71f8e988 38%,#9473ff55 72%,transparent);box-shadow:0 0 24px #70f9e9aa;filter:blur(.2px);animation:jelly-drift 9s ease-in-out infinite}
+.ether-jelly:after{content:"";position:absolute;left:20%;right:20%;top:70%;height:45%;border-left:2px solid #86ffe7aa;border-right:2px solid #b98affaa;filter:blur(1px)}
+.jelly-one{left:43%;top:19%}.jelly-two{right:7%;top:59%;transform:scale(.65);animation-delay:-4s}
+@keyframes jelly-drift{0%,100%{translate:0 0}50%{translate:12px -28px}}
+.ether-crystal{position:absolute;width:clamp(32px,5vw,72px);aspect-ratio:.72;clip-path:polygon(50% 0,100% 35%,75% 100%,25% 100%,0 35%);background:linear-gradient(110deg,#c8fff6,#52e4e0 35%,#9a70ff 68%,#f1b8ff);filter:drop-shadow(0 0 15px #7cfff0);opacity:.85}
+.ether-crystal:after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,#fff9,transparent 40%,#4a2d9a77 70%);clip-path:polygon(50% 0,50% 60%,0 35%)}
+.crystal-one{left:31%;top:47%;transform:rotate(24deg)}.crystal-two{right:4%;top:28%;width:clamp(55px,8vw,115px);transform:rotate(-18deg)}
+body[data-theme="aetheria"] .hero{z-index:1}
+body[data-theme="aetheria"] .clock,#search-form,.search-types{position:relative;z-index:2}
+body[data-theme="aetheria"] #clock-time{ text-shadow:0 0 30px #05131e,0 0 42px #73e5d755}
+body[data-theme="aetheria"] #clock-date{color:#8df5df}
+body[data-theme="aetheria"] .search-box{background:#071526bb;border-color:#76e7d777;backdrop-filter:blur(17px);-webkit-backdrop-filter:blur(17px);box-shadow:0 15px 55px #0009,0 0 25px #54f5d522}
+body[data-theme="aetheria"] .search-box:focus-within{border-color:#9affeb;box-shadow:0 0 0 3px #68ffe522,0 0 30px #55f5df55,0 15px 55px #0009}
+body[data-theme="aetheria"] .search-box button{background:linear-gradient(135deg,#9affeb,#9b8cff);color:#071522}
+body[data-theme="aetheria"] .search-type{background:#102a38dd;border-color:#73e5d7;color:#eafffb}
+body.no-glow[data-theme="aetheria"]:before{opacity:0}
+body.no-glow[data-theme="aetheria"] .ambient-ether{opacity:.3!important}
+.preview-aetheria{background:radial-gradient(circle at 76% 38%,#b9a2ff 0 3%,#55f2db 8%,transparent 34%),radial-gradient(ellipse at 15% 65%,#4ee9c9 0 8%,transparent 27%),linear-gradient(145deg,#050918,#102a40 55%,#080d20)}
+@media(prefers-reduced-motion:reduce){.ether-portal,.ether-jelly{animation:none}}
