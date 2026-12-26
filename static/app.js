@@ -1,7 +1,88 @@
 const $ = id => document.getElementById(id);
-let internetAvailable = false;
-
 const MYAI_URL = "http://192.168.1.44:8010";
+const settingsDialog = $("settings-dialog");
+const validThemes = ["midnight", "purple", "graphite"];
+
+function readSettings() {
+  try {
+    return JSON.parse(localStorage.getItem("nexus-settings") || "{}");
+  } catch {
+    return {};
+  }
+}
+
+function saveSettings(settings) {
+  try {
+    localStorage.setItem("nexus-settings", JSON.stringify(settings));
+  } catch {
+    // The page still works if browser storage is unavailable.
+  }
+}
+
+function applySettings(settings) {
+  const theme = validThemes.includes(settings.theme) ? settings.theme : "midnight";
+  const glow = settings.glow !== false;
+
+  document.body.dataset.theme = theme;
+  document.body.classList.toggle("no-glow", !glow);
+  $("glow-toggle").checked = glow;
+
+  document.querySelectorAll("[data-theme-choice]").forEach(button => {
+    const selected = button.dataset.themeChoice === theme;
+    button.classList.toggle("selected", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  });
+}
+
+let currentSettings = { theme: "midnight", glow: true, ...readSettings() };
+applySettings(currentSettings);
+
+$("open-settings").addEventListener("click", () => settingsDialog.showModal());
+$("close-settings").addEventListener("click", () => settingsDialog.close());
+
+settingsDialog.addEventListener("click", event => {
+  if (event.target === settingsDialog) settingsDialog.close();
+});
+
+document.addEventListener("keydown", event => {
+  if ((event.ctrlKey || event.metaKey) && event.key === ",") {
+    event.preventDefault();
+    if (!settingsDialog.open) settingsDialog.showModal();
+  }
+});
+
+document.querySelectorAll("[data-theme-choice]").forEach(button => {
+  button.addEventListener("click", () => {
+    currentSettings.theme = button.dataset.themeChoice;
+    applySettings(currentSettings);
+    saveSettings(currentSettings);
+  });
+});
+
+$("glow-toggle").addEventListener("change", event => {
+  currentSettings.glow = event.target.checked;
+  applySettings(currentSettings);
+  saveSettings(currentSettings);
+});
+
+$("reset-settings").addEventListener("click", () => {
+  currentSettings = { theme: "midnight", glow: true };
+  applySettings(currentSettings);
+  saveSettings(currentSettings);
+});
+
+function updateClock() {
+  const now = new Date();
+  $("clock-time").textContent = now.toLocaleTimeString("ru-RU");
+  $("clock-date").textContent = now.toLocaleDateString("ru-RU", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  });
+}
+updateClock();
+setInterval(updateClock, 1000);
 
 document.querySelectorAll(".search-type").forEach(button => {
   button.addEventListener("click", () => {
@@ -22,11 +103,9 @@ async function checkInternet() {
       signal: controller.signal
     });
     clearTimeout(timeout);
-    internetAvailable = true;
     badge.className = "network-status online";
     badge.querySelector("span").textContent = "Интернет подключён";
   } catch {
-    internetAvailable = false;
     badge.className = "network-status offline";
     badge.querySelector("span").textContent = "Нет подключения к интернету";
   }
